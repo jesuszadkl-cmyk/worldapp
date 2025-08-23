@@ -1,11 +1,11 @@
 // Configuración Firebase
 const firebaseConfig = {
-  apiKey: "AIzaSyBRRcE2bJKtRIjiyFz47cBbJt97yE85DKk",
-  authDomain: "worldapp-jz10.firebaseapp.com",
-  projectId: "worldapp-jz10",
-  storageBucket: "worldapp-jz10.firebasestorage.app",
-  messagingSenderId: "304507201854",
-  appId: "1:304507201854:web:4d0812a820a5b5b800246f"
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
 };
 
 firebase.initializeApp(firebaseConfig);
@@ -923,4 +923,5 @@ window.addEventListener('beforeunload', cleanup);
 // Log performance cada 5 minutos en desarrollo
 if (console && typeof console.log === 'function') {
   setInterval(logPerformance, 300000);
+
 }
