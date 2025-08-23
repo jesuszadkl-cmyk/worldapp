@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldApp</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4a6cf7">
+</head>
+<body>
+  <div class="chat-container">
+   <div id="chat" class="chat-box"></div>
+
+  <!-- form minimalista: Enter/Send del teclado = submit -->
+  <form id="chatForm" autocomplete="off">
+    <input
+      type="text" 
+      id="messageInput" 
+      placeholder="Escribe un mensaje..."
+      autocomplete="off"
+      inputmode="text"
+      enterkeyhint="send"
+      oncopy="return false" 
+      onpaste="return false" 
+      oncut="return false"
+    />
+    <!-- submit oculto para que el teclado móvil tenga acción de "enviar" -->
+    <button type="submit" hidden aria-hidden="true"></button>
+  </form>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+<script src="script.js"></script>
+<script>
+// Service Worker con manejo de errores
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then((registration) => {
+        console.log('Service Worker registrado exitosamente:', registration.scope);
+      })
+      .catch((err) => {
+        console.log('Service Worker falló al registrar:', err);
+        // No mostrar error al usuario, es opcional
+      });
+  });
+}
+</script>
+
+</body>
+</html>
